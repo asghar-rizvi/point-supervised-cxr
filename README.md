@@ -80,7 +80,7 @@ $$
 \mathcal{L}_{\text{pfCE}}(\theta) = -\frac{1}{|\Omega_s|} \sum_{i \in \Omega_s} \alpha_t (1 - p_{t,i})^\gamma \log(p_{t,i})
 $$
 
-where $`p_{t,i} = \hat{Y}_i`$ if $`Y_i = 1`$, and $`p_{t,i} = 1 - \hat{Y}_i`$ if $`Y_i = 0`$. In our benchmark, $\gamma = 2.0$ and $\alpha = 0.5$. Unannotated coordinates $\Omega \setminus \Omega_s$ generate exactly zero backpropagation gradient.
+where $p_{t,i} = \hat{Y}_i$ for $Y_i = 1$, and $p_{t,i} = 1 - \hat{Y}_i$ for $Y_i = 0$. In our benchmark, $\gamma = 2.0$ and $\alpha = 0.5$. Unannotated coordinates $\Omega \setminus \Omega_s$ generate exactly zero backpropagation gradient.
 
 ### Sparse Validation Monitor
 During training, the validation split is evaluated solely on its own held-out sparse coordinates $\Omega_v$:

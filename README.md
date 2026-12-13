@@ -1,15 +1,14 @@
 # How Close Can Ten Point Clicks Get to Full Lung Masks? 
 ## Evaluating Sparse Point Supervision and Validation Dynamics on Chest Radiographs
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25154792.svg)](https://doi.org/10.5281/zenodo.25154792)[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/)
 
 **Author:** Asghar Qamber Rizvi  
 **Email:** asgharqamberrozvi@gmail.com  
-**Preprint / Technical Report:** [Zenodo Record](https://doi.org/10.5281/zenodo.XXXXXXX)
+**Preprint / Technical Report:** [Zenodo Record (DOI: 10.5281/zenodo.25154792)](https://doi.org/10.5281/zenodo.25154792)
 
 ---
 
@@ -79,7 +78,7 @@ Supervision is restricted strictly to $\Omega_s$ using Partial Focal Cross-Entro
 
 $$\mathcal{L}_{\text{pfCE}}(\theta) = -\frac{1}{|\Omega_s|} \sum_{i \in \Omega_s} \alpha_t (1 - p_{t,i})^\gamma \log(p_{t,i})$$
 
-where $p_{t,i} = \hat{Y}_i$ if $Y_i = 1$, and $p_{t,i} = 1 - \hat{Y}_i$ if $Y_i = 0$. In our benchmark, $\gamma = 2.0$ and $\alpha = 0.5$. Unannotated coordinates $\Omega \setminus \Omega_s$ generate exactly zero backpropagation gradient.
+where $p_{t,i} = \hat{Y}_{i}$ if $Y_{i} = 1$, and $p_{t,i} = 1 - \hat{Y}_{i}$ if $Y_{i} = 0$. In our benchmark, $\gamma = 2.0$ and $\alpha = 0.5$. Unannotated coordinates $\Omega \setminus \Omega_s$ generate exactly zero backpropagation gradient.
 
 ### Sparse Validation Monitor
 During training, the validation split is evaluated solely on its own held-out sparse coordinates $\Omega_v$:
@@ -146,14 +145,14 @@ jupyter notebook point_supervised_cxr_segmentation.ipynb
 If you find this codebase or benchmark methodology useful for your research, please cite our technical report:
 
 ```bibtex
-@techreport{rizvi2025cxrpoint,
+@techreport{rizvi2026cxrpoint,
   author      = {Rizvi, Asghar Qamber},
-  title       = {How Close Can Ten Point Clicks Get to Full Lung Masks? Evaluating Sparse Point Supervision and Validation Dynamics on Chest Radiographs},
+  title       = {From Clicks to Contours: Extreme Point-Supervision and the Sparse Validation Paradigm in Chest Radiograph Segmentation},
   institution = {Zenodo},
-  year        = {2025},
-  month       = {February},
-  doi         = {10.5281/zenodo.XXXXXXX},
-  url         = {https://doi.org/10.5281/zenodo.XXXXXXX}
+  year        = {2026},
+  month       = {December},
+  doi         = {10.5281/zenodo.25154792},
+  url         = {https://doi.org/10.5281/zenodo.25154792}
 }
 ```
 

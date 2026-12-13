@@ -76,17 +76,20 @@ Let $\Omega$ denote the spatial lattice of image $I \in \mathbb{R}^{H \times W}$
 
 Supervision is restricted strictly to $\Omega_s$ using Partial Focal Cross-Entropy ($\text{pfCE}$):
 
-$$\mathcal{L}_{\text{pfCE}}(\theta) = -\frac{1}{|\Omega_s|} \sum_{i \in \Omega_s} \alpha_t (1 - p_{t,i})^\gamma \log(p_{t,i})$$
+$$
+\mathcal{L}_{\text{pfCE}}(\theta) = -\frac{1}{|\Omega_s|} \sum_{i \in \Omega_s} \alpha_t (1 - p_{t,i})^\gamma \log(p_{t,i})
+$$
 
-where $p_{t,i} = \hat{Y}_{i}$ if $Y_{i} = 1$, and $p_{t,i} = 1 - \hat{Y}_{i}$ if $Y_{i} = 0$. In our benchmark, $\gamma = 2.0$ and $\alpha = 0.5$. Unannotated coordinates $\Omega \setminus \Omega_s$ generate exactly zero backpropagation gradient.
+where $`p_{t,i} = \hat{Y}_i`$ if $`Y_i = 1`$, and $`p_{t,i} = 1 - \hat{Y}_i`$ if $`Y_i = 0`$. In our benchmark, $\gamma = 2.0$ and $\alpha = 0.5$. Unannotated coordinates $\Omega \setminus \Omega_s$ generate exactly zero backpropagation gradient.
 
 ### Sparse Validation Monitor
 During training, the validation split is evaluated solely on its own held-out sparse coordinates $\Omega_v$:
 
-$$\mathcal{L}_{\text{val\_sparse}} = -\frac{1}{|\Omega_v|} \sum_{j \in \Omega_v} \left[ Y_j \log(\hat{Y}_j) + (1 - Y_j) \log(1 - \hat{Y}_j) \right]$$
+$$
+\mathcal{L}_{\text{val\_sparse}} = -\frac{1}{|\Omega_v|} \sum_{j \in \Omega_v} \left[ Y_j \log(\hat{Y}_j) + (1 - Y_j) \log(1 - \hat{Y}_j) \right]
+$$
 
-Model weights $\theta^*$ are checkpointed at the minimum $\mathcal{L}_{\text{val\_sparse}}$, establishing a fully realistic, leak-proof deployment pipeline.
-
+Model weights $\theta^*$ are checkpointed at the minimum $`\mathcal{L}_{\text{val\_sparse}}`$, establishing a fully realistic, leak-proof deployment pipeline.
 ---
 
 ## 5. Strict Scientific Boundaries
